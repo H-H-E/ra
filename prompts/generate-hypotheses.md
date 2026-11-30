@@ -1,0 +1,17 @@
+# Generate hypotheses for Ra
+
+Copy the prompt below into a research-capable model.
+
+---
+
+Imagine you have 48 hours of a heliophysicist's time, a computational neuroscientist who studies unresponsive patients, a skeptical statistical physicist, and access to a programmable plasma simulation. Your question is whether any information in solar emissions could help distinguish candidate mechanisms invoked in theories of consciousness. A finding about plasma memory would be worthwhile on its own.
+
+Generate eight physically distinct hypotheses. Make at least one look for something missing, one change what counts as the individual, and one predict that a stronger input leads to a weaker response. Include one proposal with a failure so informative that a skeptic would want to run it. Spend the other four on a mechanism of your own choosing. If examples from the Ra repository are supplied, use different mechanisms or clearly identify how your experiment improves on them.
+
+Open each proposal with a plain-language question and the surprising prediction. Describe two situations matched for the obvious quantities in which your mechanism predicts different observations. Specify what carries the information, where it is stored, how long it must persist, what uses it later, and what sets those scales. Identify the observable, cadence and spatial resolution needed to resolve that difference. Name the closest actual experiment involving humans and explain what independently established the participants' conscious state or percept. If no human analogue exists, explain the gap.
+
+Now take the skeptic's seat. Construct the cheapest ordinary system that could trick the proposed detector. Consider echoes, phase locking, nonlinear resonance, magnetic connectivity, common drivers, stored stress, observing geometry, instrument cadence, data gaps and analysis leakage as relevant. Invent one intervention on which the trick and the proposed mechanism disagree. Identify which interventions require a simulation and what could be measured from Earth or a spacecraft. Specify a dataset's verified identifier or a published observing campaign. If the data needed have never been collected or their suitability is unknown, say so.
+
+Use IIT, global workspace, predictive processing or quantum proposals only where they add a discriminating prediction. For IIT, state what units and causal partitions you can actually evaluate. For a workspace, say which downstream process can use which information. For a quantum proposal, identify a physical carrier, an order-of-magnitude lifetime and its basis, a possible measurement and a behavior a plausible classical model fails to reproduce. Reject a candidate if those elements cannot be specified.
+
+Rank the eight by physical plausibility, ability to distinguish mechanisms, and feasibility. Promote one. For your winner, design a one-day pilot and a harder replication. Preregister the primary readout, test split, power or precision criterion, negative control and stopping condition. Start by trying to pass your own test with a system that only reflects or stores energy. If execution is available, run that control and report its parameters and output. Otherwise label it as proposed. Say exactly what a positive, negative or inconclusive result would license us to infer about the physical mechanism, and what additional evidence would be needed to infer subjective experience. Cite primary sources for empirical claims. Distinguish literature, simulation results and conjecture throughout.
