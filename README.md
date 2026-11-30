@@ -4,6 +4,12 @@ Can observations of the Sun distinguish a plasma system that transmits a disturb
 
 The distinction matters experimentally. If every distant patch registers the same wave, a telescope can see global coordination. A stronger result would be that the patches preserve **which of two events occurred**, even after matching the events for energy and distance. Establishing that the star has subjective experiences would require a further prediction linking a physical mechanism to experience. This project has no validated stellar consciousness marker.
 
+## Project files
+
+- [Three proposed experiments](research/hypotheses.md) on missing pulses, transfer of memory during reconnection, and attenuation of returning waves.
+- [The passive echo control](experiments/passive-echo.md) and its [Python implementation](experiments/echo_control.py). A fixed delay line identified an omitted tone in 900 of 1,000 synthetic trials. Changing the delay by one slot reversed the apparent result.
+- [Reusable hypothesis-generation prompt](prompts/generate-hypotheses.md) for proposing and challenging additional mechanisms.
+
 ## Findings from the human literature
 
 | Observation | Implication for a solar experiment |
