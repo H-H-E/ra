@@ -1,0 +1,31 @@
+# Three counterfactual experiments for Ra
+
+These are proposed experiments. The astronomical observations cited below establish candidate mechanisms and observing methods. All three hypotheses could be investigated as plasma physics even if the question of subjective experience stays open.
+
+## 1. Two kinds of silence
+
+**Thesis.** A magnetically coupled region may retain enough history for its response during a missing pulse to resemble the *particular pulse that was due*. A passing wave already carries information about its past. The stronger hypothesis is that the response can change when the association between an earlier cue and a later pulse changes.
+
+**First experiment.** Drive a simulated coronal loop at one end. Two different early pulse histories contain the same energy and frequencies in different orders. Give them the same four intervening pulses. In long exposure blocks, one history usually precedes a low-frequency fifth pulse and the other a high-frequency fifth pulse. Omit that pulse in a randomly chosen minority of trials. On those trials the driving source delivers identical silence. Include delivered probe trials in which the pulse identity is randomized independently of the cue to train and verify an identity decoder. Give it only the receiver data. Score it on independently held-out silent trials in a window specified from an independent travel-time estimate.
+
+**Decisive manipulation.** Switch which ending usually follows each history. Keep trial energy, trial counts and local timing balanced. Track whether the response on silent trials comes to resemble the newly probable ending over successive exposures. Independently vary the gap to the omitted pulse, and score at plausible echo arrival times as well as the expected pulse time. A result that stays locked to the old acoustic delay favors an echo. Define sham omissions and the minimum improvement over the physical control from pilot variability before evaluating the blind trials.
+
+**Controls and failure.** Fit the entire past drive to multipath reflections, nonlinear oscillators, frequency-dependent travel times, and adaptive plasma models. Compare the same drive, observing geometry, cadence, noise and analysis in every model. Estimate the reflection model on separate input sequences. If a fixed passive channel accounts for performance on held-out reversal and timing tests, those data give no reason to add adaptive association. If a changing plasma parameter reproduces the effect, measure that parameter in a second simulation with the feedback path disabled. Replication would locate a physical memory mechanism.
+
+**Archival route.** Human EEG/MEG omission experiments provide the experimental logic. The sunspot NOAA 11366 provides an observed example of waves propagating into multiple coronal loops. The archive has not been established to contain matched omitted pulses, association reversals, or complete coverage of the source. The first test is therefore an intervention in a simulation. [Wacongne et al., 2011](https://doi.org/10.1073/pnas.1117807108) · [Krishna Prasad et al., 2015](https://doi.org/10.1088/2041-8205/812/1/L15)
+
+## 2. Which piece inherits the past?
+
+**Thesis.** The useful unit of solar memory might be a changing collection of magnetically connected regions. Reconnection allows a question about where that memory resides: when the connections change partners, can the *new* group inherit a measurable trace of the *old* group?
+
+**Experiment.** In a magnetohydrodynamic simulation, track three regions through a switch from A–B to A–C. Perturb B with one of two energy-matched pulse orders before the switch. After it, probe A identically and predict the response at C. Compare matched runs with a sham switch and runs with the histories interchanged. Quantify how well an observer at C can identify B's earlier pulse order. Predefine membership from field-line tracing, independently of the response.
+
+**What would distinguish the mechanisms?** First account for residual waves, altered magnetic stress carried by A, new path length, energy released by reconnection, and common driving. Hold out whole magnetic geometries. If the information follows an identifiable stored stress in A, that explains what physically carries the memory. If the signal disappears in the sham comparison or adds nothing beyond ordinary transport, the stronger claim of distributed inheritance loses support. Slipping magnetic reconnection has observational precedents; a solar movie provides less certainty about connectivity than a simulation does. [Observations of slipping reconnection](https://doi.org/10.1038/s41550-024-02396-4)
+
+## 3. Can a loop recognize its own echo?
+
+**Thesis.** A magnetic loop could be less sensitive to a returning disturbance it launched than to an otherwise matched incoming wave. A candidate mechanism is an outward pulse that changes the loop's response at the expected return time. This is a limited analogy to the attenuation of self-generated signals studied in humans.
+
+**Experiment.** In a simulation, give a receiver the same incoming waveform on paired trials. In one trial it is a reflection of an earlier local discharge. In the other it comes from a separately controlled boundary source. Independently shift the earlier discharge and the returning pulse. Measure the receiver's incremental response by subtracting a paired run with the incoming pulse omitted. Test whether the window of lower sensitivity follows the earlier discharge, and whether it shifts after repeated changes in return delay.
+
+**Best rival and failure.** Refractory recovery, wave interference, heating and phase-dependent gain could produce the whole difference. Fit those mechanisms to the full source history and sweep the return delay. If the measured local state predicts the response, it establishes ordinary state-dependent sensitivity. If a cue routed along a distinct path predicts additional attenuation, interrupt that path in simulation while checking that the incoming wave is preserved. A positive result would identify a mechanism for distinguishing origins of disturbances at the scale of this circuit. Equating that mechanism with a self that has experiences would require independent evidence. [Human sensory attenuation study](https://www.sciencedirect.com/science/article/pii/S0167876013002778)
