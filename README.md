@@ -4,6 +4,10 @@ Can observations of the Sun distinguish a plasma system that transmits a disturb
 
 The distinction matters experimentally. If every distant patch registers the same wave, a telescope can see global coordination. A stronger result would be that the patches preserve **which of two events occurred**, even after matching the events for energy and distance. Establishing that the star has subjective experiences would require a further prediction linking a physical mechanism to experience. This project has no validated stellar consciousness marker.
 
+## Current assessment
+
+Magnetic field geometry is the leading candidate for storing pulse order. A new synthetic test also showed that an externally changing echo delay can imitate reversal of a cue association. Independent calibration removed that effect while preserving a deliberately added tone. The study includes a field-line calculation, all four reversal conditions, and a proposed test of transfer after reconnection. [Analysis and reproducible results](research/plausibility.md) · [Protocol fixed before evaluation](research/2026-11-30-protocol.md)
+
 ## Project files
 
 - [Three proposed experiments](research/hypotheses.md) on missing pulses, transfer of memory during reconnection, and attenuation of returning waves.

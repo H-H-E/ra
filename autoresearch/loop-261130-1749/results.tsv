@@ -1,0 +1,6 @@
+# metric_direction: lower_is_better
+iteration	timestamp	commit	metric	delta	guard	guard-metric	status	description
+0	2026-12-01T01:49:51+00:00	d9c8f57b9e417f33a4adb5b12bfa1e287fba46a2	0.397754379	0.000000000	pass	9/9	baseline	direct signal only
+1	2026-12-01T01:50:14+00:00	83b2e49a23a22c03841fec377d1c3ec382618838	0.364471519	-0.033282860	pass	9/9	keep	one shared reflected path
+2	2026-12-01T01:50:34+00:00	208f76fe3d6e27f062957c4d1399cade4c3668f9	0.308079332	-0.056392187	pass	9/9	keep	one reflected path per calibration block
+3	2026-12-01T01:50:51+00:00	27952ce681bbf1f214542d7fc264336fd8edcbb5	0.301257522	-0.006821810	pass	9/9	keep	multiple reflected paths per calibration block

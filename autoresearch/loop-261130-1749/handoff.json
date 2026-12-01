@@ -1,0 +1,27 @@
+{
+  "version": "2.1.0",
+  "skill_version": "2.3.01",
+  "source": "loop",
+  "mode": "classic",
+  "timestamp": "2026-12-01T01:54:11+00:00",
+  "status": "BOUNDED",
+  "results_tsv": "autoresearch/loop-261130-1749/results.tsv",
+  "findings": [
+    "All three reflection-model changes reduced development waveform MSE. The same ranking held on separate confirmation seeds.",
+    "A synchronized echo-delay change mimicked association reversal. In four crossed cells, independent correction restored near-chance omission performance.",
+    "The corrected assay remained sensitive to delivered and experimentally injected tones."
+  ],
+  "config": {
+    "goal": "Improve a physical control for missing-pulse decoding",
+    "scope": "experiments/omission_benchmark.py:fit_models and candidate set",
+    "metric": "mean squared waveform error on independent broadband validation drives",
+    "direction": "lower_is_better",
+    "verify": "python3 experiments/omission_benchmark.py --score",
+    "guard": "python3 experiments/echo_control.py stdout SHA-256 da85517786219ccd1f366f3c901eef5690e90a5cc016a6751c76b3b73bbe9936",
+    "iterations": 3,
+    "forks": 0,
+    "platform": "3.12.14",
+    "numpy": "2.3.5",
+    "upstream": "uditgoenka/autoresearch@e3504cd43ba326393b8f273adad8093e0d53d234"
+  }
+}
