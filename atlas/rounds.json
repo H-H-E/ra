@@ -13,7 +13,7 @@
     "status": "Complete",
     "title": "A narrower beam still illuminated little of the target.",
     "description": "On the 48 × 60 × 64 grid, the best single-grid search result placed 0.52% of pulse energy on strictly newly connected lines, with at most 5% on the old writer. This screening estimate used 9 × 9 samples per cell. The required coverage is 20%.",
-    "source": "experiments/recipient_mhd/focused/protocol.md"
+    "source": "experiments/recipient_mhd/focused/results/calibration.json"
   },
   {
     "id": "03",

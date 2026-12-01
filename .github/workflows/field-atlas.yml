@@ -1,0 +1,45 @@
+name: Update research atlas
+on:
+  push:
+    branches: [main]
+    paths:
+      - atlas/rounds.json
+      - atlas/traces.json
+      - atlas/app.js
+      - atlas/template.html
+      - atlas/build.py
+      - atlas/instrument-serif.woff
+      - atlas/solar-disk.jpg
+      - experiments/recipient_mhd/results/summary.json
+      - experiments/recipient_mhd/focused/results/calibration.json
+      - experiments/recipient_mhd/focused/results/source-cells.csv
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: field-atlas-main
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Regenerate HTML from published round data
+        shell: bash
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout --detach FETCH_HEAD
+            python3 atlas/build.py
+            git add -- index.html
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Refresh field atlas for the latest research round"
+            if git push origin HEAD:refs/heads/main; then exit 0; fi
+          done
+          exit 1
