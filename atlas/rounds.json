@@ -1,12 +1,26 @@
 [
   {
-    "id":"01","name":"Broad probe","status":"Complete","title":"The broad pulse missed the predicted shift.",
-    "description":"Across six held-out geometries the signed shift averaged −0.029% of injected energy. The 95% interval ran from −0.186% to +0.128%. The prediction was +1%.",
-    "source":"experiments/recipient_mhd/findings.md"
+    "id": "01",
+    "name": "Broad probe",
+    "status": "Complete",
+    "title": "The broad pulse missed the predicted shift.",
+    "description": "Across six held-out geometries the signed shift averaged −0.029% of injected energy. The 95% interval ran from −0.186% to +0.128%. The prediction was +1%.",
+    "source": "experiments/recipient_mhd/findings.md"
   },
   {
-    "id":"02","name":"Refined calibration","status":"Complete","title":"A narrower beam still illuminated little of the target.",
-    "description":"On the 48 × 60 × 64 grid, the best single-grid search result placed 0.52% of pulse energy on strictly newly connected lines, with at most 5% on the old writer. This screening estimate used 9 × 9 samples per cell. The required coverage is 20%.",
-    "source":"experiments/recipient_mhd/focused/protocol.md"
+    "id": "02",
+    "name": "Refined calibration",
+    "status": "Complete",
+    "title": "A narrower beam still illuminated little of the target.",
+    "description": "On the 48 × 60 × 64 grid, the best single-grid search result placed 0.52% of pulse energy on strictly newly connected lines, with at most 5% on the old writer. This screening estimate used 9 × 9 samples per cell. The required coverage is 20%.",
+    "source": "experiments/recipient_mhd/focused/protocol.md"
+  },
+  {
+    "id": "03",
+    "name": "Finest calibration",
+    "status": "Complete",
+    "title": "The clean target nearly disappears on refinement.",
+    "description": "The best common resolved pulse put 0.296% and 0.011% of its energy on newly connected flux on the two deciding meshes. None of the 270,816 candidate placements and shapes reached 20% on both.",
+    "source": "experiments/recipient_mhd/focused/"
   }
 ]
