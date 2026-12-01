@@ -28,7 +28,6 @@ def injected_footprint(a,shape):
     bottom=fieldline(a,shape,points,z0=4.13,z1=0.)
     in_patch=(abs(top[:,0]-.25)<.28)&(abs(wrapped_y(top[:,1]-2.8))<.55)
     in_core=(abs(bottom[:,0]-.37)<=.14)&(abs(wrapped_y(bottom[:,1]))<=.14)
-    from simulation import wrapped_y
     radius2=np.minimum((bottom[:,0]-.225)**2,(bottom[:,0]-.525)**2)+wrapped_y(bottom[:,1])**2
     return {"sampled_energy_on_any_write_support":float(np.average(radius2<.59**2,weights=weights)),
             "sampled_energy_on_C":float(np.average(in_patch,weights=weights)),
