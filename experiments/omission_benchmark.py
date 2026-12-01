@@ -11,7 +11,7 @@ SAMPLES = 40
 NOISE = 0.55
 LAGS = np.array([0, 4, 5, 6, 7, 8])
 DIRECT, ECHO, SECONDARY = 0.7, 0.3, 0.12
-CANDIDATES = ["direct"]
+CANDIDATES = ["direct", "shared-echo"]
 SLOTS = (5, 6, 7)
 CELLS = [(0, 6), (1, 5), (0, 5), (1, 6)]  # (reverse cue mapping?, physical delay)
 DEVELOPMENT = range(69000, 69004)
@@ -45,12 +45,21 @@ def fits(taps, y, columns):
     return result
 
 
+def single_echo(taps, y):
+    # Select the lag with least calibration error after fitting its gain and direct gain.
+    candidates = [fits(taps, y, [0, column]) for column in range(1, len(LAGS))]
+    return min(candidates, key=lambda gains: np.mean((y - taps @ gains)**2))
+
+
 def fit_models(records, model):
-    if model != "direct":
-        raise ValueError(model)
     pooled_x = np.concatenate([x for x, _ in records])
     pooled_y = np.concatenate([y for _, y in records])
-    coeff = fits(pooled_x, pooled_y, [0])
+    if model == "direct":
+        coeff = fits(pooled_x, pooled_y, [0])
+    elif model == "shared-echo":
+        coeff = single_echo(pooled_x, pooled_y)
+    else:
+        raise ValueError(model)
     return [coeff] * len(records)
 
 
