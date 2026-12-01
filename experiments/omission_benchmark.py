@@ -11,7 +11,7 @@ SAMPLES = 40
 NOISE = 0.55
 LAGS = np.array([0, 4, 5, 6, 7, 8])
 DIRECT, ECHO, SECONDARY = 0.7, 0.3, 0.12
-CANDIDATES = ["direct", "shared-echo"]
+CANDIDATES = ["direct", "shared-echo", "local-echo"]
 SLOTS = (5, 6, 7)
 CELLS = [(0, 6), (1, 5), (0, 5), (1, 6)]  # (reverse cue mapping?, physical delay)
 DEVELOPMENT = range(69000, 69004)
@@ -52,6 +52,8 @@ def single_echo(taps, y):
 
 
 def fit_models(records, model):
+    if model == "local-echo":
+        return [single_echo(x, y) for x, y in records]
     pooled_x = np.concatenate([x for x, _ in records])
     pooled_y = np.concatenate([y for _, y in records])
     if model == "direct":
