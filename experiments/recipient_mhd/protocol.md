@@ -12,3 +12,9 @@ This is a prospective numerical pilot on a sheared slab with two line-tied ends.
 ## Independent geometry sample
 
 Before inspecting any signed-order outcome, specify six additional coarse-grid geometries. Draw sheet width uniformly in [0.20,0.28], peak resistivity in [0.18,0.26], and on-path patch center y in [1.20,1.50] using Python's Random(92174), in that order for each geometry. Pair all arms within each draw. Report the arithmetic mean switch-minus-sham contrast and a two-sided 95% t interval across the six independent draws. Treat it as uncertainty over this bounded simulator family only. Run the same contrast against the translated off-path control. A failed physical gate is reported alongside each geometry; all outcomes remain in the unconditional mean.
+
+## Follow-up on registration of the probe
+
+After observing the baseline coarse readout, separately check whether the probe illuminated the newly connected flux. On independent no-write states only, trace the probe-plane cell centers to both boundaries before and after the switch. Weight by the injected perturbation energy summed in z. This central-plane approximation estimates which flux the packet samples. Include the full compact support of both wall vortices as well as the smaller writer core. Record the overlap of all four conditions: initial and final membership of C, initial disconnection from the entire write support, and final connection to the writer core.
+
+Test a more selective placement using the search grid in `registration.py`. Maximize the smaller qualifying energy fraction across the coarse and finer no-write grids, requiring initial overlap with the writer below 5% on each. If it reaches 20%, run a second, explicitly exploratory readout on the baseline signed histories at both resolutions. Set its aperture center from the no-write field trace. The primary readout and its threshold stay fixed.

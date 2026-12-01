@@ -31,13 +31,13 @@ def add_tilt(arrays, tilt):
     arrays[0][4]+=.5*((old+tilt)**2-old**2)
 
 
-def add_packet(arrays, shape, bounds, strength):
+def add_packet(arrays, shape, bounds, strength, center=(.20,1.93), widths=(.48,.48)):
     # Discrete curl of a smooth compact A_z on mesh edges. Stokes' theorem preserves div B.
     dx,dy,dz=spacing(shape,bounds)
     nx,ny,nz=shape
     x=np.linspace(-2,2,nx+1); y=np.linspace(-3,3,ny+1)
     z=axis_values(shape,bounds)[2]
-    r2=((x[None,:]-.20)/.48)**2+((y[:,None]-1.93)/.48)**2
+    r2=((x[None,:]-center[0])/widths[0])**2+((y[:,None]-center[1])/widths[1])**2
     az=strength*np.maximum(1-r2,0)[None,:,:]**3 * np.maximum(1-((z-4.13)/.30)**2,0)[:,None,None]**3
     bx=np.diff(az,axis=1)/dy
     by=-np.diff(az,axis=2)/dx
@@ -60,14 +60,15 @@ def local_run(arrays,shape,bounds,folder):
     return raw[:,0].copy(),raw[:,1:].reshape(-1,8,shape[1],shape[0]).copy(),bound
 
 
-def score(base,shape,scratch,cut=3.15,strength=.001,tilt=0.):
+def score(base,shape,scratch,cut=3.15,strength=.001,tilt=0.,
+          center=(.20,1.93),widths=(.48,.48),detector=(.20,2.15)):
     isolated,local_shape,bounds=crop_z(base,shape,cut)
     if tilt:add_tilt(isolated,tilt)
     vmax=fast_bound(isolated)
     with TemporaryDirectory(dir=scratch) as working:
         root=Path(working)
         times,reference,speed0=local_run(isolated,local_shape,bounds,root/'reference')
-        energy=add_packet(isolated,local_shape,bounds,strength)
+        energy=add_packet(isolated,local_shape,bounds,strength,center,widths)
         probe_times,packet,speed1=local_run(isolated,local_shape,bounds,root/'packet')
     vmax=max(vmax,speed0,speed1)
     if not np.allclose(times,probe_times,atol=1e-10) or abs(times[-1]-.7)>1e-8:
@@ -80,8 +81,8 @@ def score(base,shape,scratch,cut=3.15,strength=.001,tilt=0.):
     flux=.25*np.sqrt(rho)*b[:,2]*np.sum(perp*perp,axis=1)
     x,y,_=axis_values(local_shape,bounds);dx,dy,_=spacing(local_shape,bounds)
     # Left/right fractions for a pixel crossed by the detector split.
-    split=np.clip(2*(x-.20)/dx,-1,1)
-    aperture=(abs(x[None,:]-.20)<.75)&(abs(y[:,None]-2.15)<.85)
+    split=np.clip(2*(x-detector[0])/dx,-1,1)
+    aperture=(abs(x[None,:]-detector[0])<.75)&(abs(y[:,None]-detector[1])<.85)
     valid=(times>=.28-1e-9)&(times<=.70+1e-9)
     def integrate(weights):
         density=(flux*weights).sum(axis=(1,2))*dx*dy
