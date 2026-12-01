@@ -10,12 +10,12 @@ from simulation import axis_values, fieldline, read, spacing, wrapped_y
 from suite import DESIGNS
 
 
-def mapping(root,design):
+def mapping(root,design,points=None):
     shape=DESIGNS[design][0]
     folder=root/('cal-'+design+'-switch')
     early=read(folder/'frame013.bin',shape);late=read(folder/'frame999.bin',shape)
     x,y,_=axis_values(shape);X,Y=np.meshgrid(x,y)
-    p=np.c_[X.ravel(),Y.ravel()]
+    p=np.c_[X.ravel(),Y.ravel()] if points is None else points
     before=fieldline(early,shape,p,4.13,0.)
     after=fieldline(late,shape,p,4.13,0.)
     top0=fieldline(early,shape,p,4.13,6.)
@@ -59,7 +59,28 @@ def select(root):
             'eligible':bool(best>=.20)}
 
 
+def subcell_primary(root,design):
+    shape=DESIGNS[design][0]
+    x,y,_=axis_values(shape);X,Y=np.meshgrid(x,y)
+    points=np.c_[X.ravel(),Y.ravel()]
+    w=weights(shape,.20,1.93,.48,.48)
+    active=w>1e-8*w.max()
+    points,w=points[active],w[active]
+    dx,dy,_=spacing(shape)
+    output={}
+    for n in (1,3,5,9):
+        offset=(np.arange(n)+.5)/n-.5
+        du,dv=np.meshgrid(offset*dx,offset*dy)
+        rays=(points[:,None,:]+np.c_[du.ravel(),dv.ravel()][None,:,:]).reshape(-1,2)
+        density=np.repeat(w/(w.sum()*n*n),n*n)
+        labels=mapping(root,design,rays)
+        output[n]={k:float(density@v) for k,v in labels.items() if k!="detect"}
+    return output
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('root',type=Path);args=p.parse_args()
-    data=select(args.root);(args.root/'registration.json').write_text(json.dumps(data,indent=2)+'\n')
+    data=select(args.root)
+    data["within_cell_sampling"]={d:subcell_primary(args.root,d) for d in ("base","fine")}
+    (args.root/'registration.json').write_text(json.dumps(data,indent=2)+'\n')
     print(json.dumps(data,indent=2))

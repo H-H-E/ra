@@ -6,6 +6,8 @@ The distinction matters experimentally. If every distant patch registers the sam
 
 ## Current assessment
 
+The first three-dimensional resistive MHD test rerouted flux into a previously separate receiver. A pulse launched inside the isolated receiving slab fell short of the proposed order-dependent shift, and tracing showed that the beam sampled little of the newly connected bundle. [Experiment, controls and measured limits](experiments/recipient_mhd/findings.md)
+
 Magnetic field geometry is the leading candidate for storing pulse order. A new synthetic test also showed that an externally changing echo delay can imitate reversal of a cue association. Independent calibration removed that effect while preserving a deliberately added tone. The study includes a field-line calculation, all four reversal conditions, and a proposed test of transfer after reconnection. [Analysis and reproducible results](research/plausibility.md) · [Protocol fixed before evaluation](research/2026-11-30-protocol.md)
 
 ## Project files

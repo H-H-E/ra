@@ -69,6 +69,11 @@ def collect(root,out):
         w.writeheader();w.writerows(cases)
     intervals={k:ci([summary[d][k] for d in RANDOM_DESIGNS]) for k in ("on_sham","on_off","pre_order","ray_on_sham","ray_centroid_on_sham")}
     (out/"summary.json").write_text(json.dumps({"designs":summary,"held_out_95pct":intervals},indent=2)+"\n")
+    secondary={"sensitivity":json.loads((root/"calibration.json").read_text()),
+               "registration":json.loads((root/"registration.json").read_text()),
+               "writer":json.loads((root/"donor.json").read_text()),
+               "tagged":{d:json.loads((root/d/"tagged-comparison.json").read_text()) for d in DESIGNS}}
+    (out/"diagnostics.json").write_text(json.dumps(secondary,indent=2)+"\n")
     return cases, summary, intervals
 
 

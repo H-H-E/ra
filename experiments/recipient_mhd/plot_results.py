@@ -19,7 +19,7 @@ def main():
     result=json.loads((ROOT/"results/summary.json").read_text())
     designs=result["designs"]
     fig,(a,b)=plt.subplots(1,2,figsize=(11.4,5.3),gridspec_kw={"width_ratios":[1,1.55]})
-    fig.subplots_adjust(left=.10,right=.975,bottom=.18,top=.77,wspace=.65)
+    fig.subplots_adjust(left=.10,right=.975,bottom=.23,top=.77,wspace=.65)
     fig.suptitle("Reconnection and the later readout",x=.04,y=.97,ha="left",size=20,weight="bold")
     fig.text(.04,.875,"Three-dimensional resistive MHD  ·  Each geometry includes both twist orders, all four sign pairs and three switch conditions.",
              size=10,color="#3b4b5a")
@@ -33,7 +33,7 @@ def main():
     a.set_xticks([0,1,2],["Sham","Off-path","On-path"])
     a.set(xlim=(-.45,2.45),ylim=(-2,45),ylabel="Sampled writer flux reaching C (%)")
     a.legend(loc="upper left",frameon=False,fontsize=9)
-    b.set_title("How much twist order did C retain?",fontsize=12,loc="left",pad=12,fontweight="bold")
+    b.set_title("Did twist order shift the pulse in C?",fontsize=12,loc="left",pad=12,fontweight="bold")
     names=list(result["designs"])
     positions=np.arange(len(names)+1)
     labels={"base":"Baseline","fine":"Finer grid","narrow":"Narrow sheet","broad":"Broad sheet"}
@@ -47,7 +47,7 @@ def main():
     b.set_yticks(positions,[labels.get(k,k.replace("holdout","Held-out ")) for k in names]+["Held-out mean"])
     b.set_ylim(positions[-1]+.7,-.7);b.set_xlim(-1.1,1.25)
     b.set_xlabel("Switch minus sham (% of injected probe energy)")
-    b.legend(loc="lower left",bbox_to_anchor=(0,-.34),frameon=False,fontsize=9)
+    b.legend(loc="lower left",bbox_to_anchor=(0,-.30),frameon=False,fontsize=9)
     b.spines["left"].set_visible(False);b.tick_params(axis="y",length=0)
     out=ROOT/"results/recipient-test.svg"
     fig.savefig(out,metadata={"Date":None})

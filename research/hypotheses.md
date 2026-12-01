@@ -16,6 +16,8 @@ These are proposed experiments. The astronomical observations cited below establ
 
 ## 2. Which piece inherits the past?
 
+**First 3-D test.** The broad probe missed the prespecified order shift. The transferred bundle occupied a small fraction of its footprint. [Read the results and registration check](../experiments/recipient_mhd/findings.md).
+
 **Hypothesis.** After reconnection, a previously unconnected leg of a coronal loop can retain the order of two earlier twists applied elsewhere. The proposed carrier is a lasting distortion of the magnetic field inside the receiving leg. Once the writing and reconnection waves have passed, an identical weak pulse launched *inside that leg* should land farther to one side of a detector for one twist order and farther to the other side for the reverse order. The read must finish before the original region can influence it again.
 
 The distinction is measurable. A new connection could simply carry a message from the old region whenever it is probed. Retention makes the stronger prediction that the new region can later supply the answer itself. Calculations of magnetic relaxation show that some braided fields retain structure. Observations of untwisting solar jets have been interpreted as transfer of twist to newly connected field. Preserving which of two twists came first, through relaxation and into a later local response, is the open step. [Magnetic relaxation simulations](https://doi.org/10.1063/5.0059756) · [Polar jet observations](https://doi.org/10.1088/0004-637X/806/1/11)
