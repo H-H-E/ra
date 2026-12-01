@@ -61,16 +61,16 @@ def draw(root,out):
     # mesh centers is visual interpolation only. The score uses discrete energy.
     a.contourf(xx,yy,w/w.max(),levels=[.01,.10,.30,.60,1.001],
                colors=['#eeeef0','#d8dae0','#bdc0c9','#9398a5'])
+    handles=[Patch(color='#bdc0c9',label='Pulse energy (finest mesh)')]
     for g,col in zip(DECIDING,colors):
         mask=central_mask(root,g,x,y)
         if np.any(mask):
             a.contour(x,y,mask,levels=[.5],colors=[col],linewidths=.95)
+            name=' × '.join(map(str,GRIDS[g]))
+            handles.append(Line2D([],[],color=col,label=f'New flux ({name})'))
     a.set(xlim=(x.min(),x.max()),ylim=(y.min(),y.max()),aspect='equal',xlabel='Source x',ylabel='Source y')
     a.set_title('Where does the pulse land?',fontsize=13,weight='bold',loc='left')
-    a.legend(handles=[Patch(color='#bdc0c9',label='Pulse energy (finest mesh)'),
-                      Line2D([],[],color=colors[0],label='New flux (48 × 60 × 64)'),
-                      Line2D([],[],color=colors[1],label='New flux (64 × 72 × 80)')],
-             fontsize=8,loc='best',framealpha=.9)
+    a.legend(handles=handles,fontsize=8,loc='best',framealpha=.9)
     names=['24 × 36 × 40','32 × 48 × 56','48 × 60 × 64','64 × 72 × 80']
     vals=[100*summary['original_grids_at_winner'][g]['strict_overlap'] for g in ('base','fine')]
     vals.extend(100*json.loads((root/f'validation-{g}.json').read_text())['q15_half_step']['strict_overlap'] for g in DECIDING)

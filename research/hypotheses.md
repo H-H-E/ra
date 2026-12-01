@@ -16,6 +16,8 @@ These are proposed experiments. The astronomical observations cited below establ
 
 ## 2. Which piece inherits the past?
 
+**Focused follow-up.** The clean transferred footprint almost disappeared as the mesh was refined. The best common pulse reached 0.011% coverage on the finest grid. This geometry cannot settle local inheritance at the specified 20% coverage. [Four-grid calibration](../experiments/recipient_mhd/focused/findings.md)
+
 **First 3-D test.** The broad probe missed the prespecified order shift. The transferred bundle occupied a small fraction of its footprint. [Read the results and registration check](../experiments/recipient_mhd/findings.md).
 
 **Hypothesis.** After reconnection, a previously unconnected leg of a coronal loop can retain the order of two earlier twists applied elsewhere. The proposed carrier is a lasting distortion of the magnetic field inside the receiving leg. Once the writing and reconnection waves have passed, an identical weak pulse launched *inside that leg* should land farther to one side of a detector for one twist order and farther to the other side for the reverse order. The read must finish before the original region can influence it again.

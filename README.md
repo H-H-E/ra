@@ -4,7 +4,11 @@ Can observations of the Sun distinguish a plasma system that transmits a disturb
 
 The distinction matters experimentally. If every distant patch registers the same wave, a telescope can see global coordination. A stronger result would be that the patches preserve **which of two events occurred**, even after matching the events for energy and distance. Establishing that the star has subjective experiences would require a further prediction linking a physical mechanism to experience. This project has no validated stellar consciousness marker.
 
+[Open the Solar Field Atlas](https://raw.githack.com/H-H-E/ra/main/index.html) · [Download the HTML](https://raw.githubusercontent.com/H-H-E/ra/main/index.html)
+
 ## Current assessment
+
+A focused calibration found that 0 of 270,816 resolved pulse candidates reached the required 20% overlap on two higher-resolution meshes. The best common pulse registered 0.296% and 0.011%. [Focused calibration](experiments/recipient_mhd/focused/findings.md)
 
 The first three-dimensional resistive MHD test rerouted flux into a previously separate receiver. A pulse launched inside the isolated receiving slab fell short of the proposed order-dependent shift, and tracing showed that the beam sampled little of the newly connected bundle. [Experiment, controls and measured limits](experiments/recipient_mhd/findings.md)
 

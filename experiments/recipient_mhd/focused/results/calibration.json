@@ -1,0 +1,465 @@
+{
+  "family_size": 270816,
+  "n_below_contamination_cap": 84859,
+  "n_qualifying": 0,
+  "configuration": {
+    "x": 0.36,
+    "y": 2.06,
+    "minor_radius": 0.24026172072230823,
+    "major_radius": 0.3072899011248716,
+    "angle_degrees": 59.99999999999999
+  },
+  "winner_index": 230004,
+  "n_tied_at_worst_grid_maximum": 1,
+  "deciding_grids": {
+    "refined": {
+      "q5": {
+        "strict_overlap": 0.0020336752271620105,
+        "old_writer_overlap": 0.048772516003557045,
+        "largest_cell_share": 0.03898896253414798
+      },
+      "q9": {
+        "strict_overlap": 0.0035909676348504327,
+        "old_writer_overlap": 0.04894893891065866,
+        "largest_cell_share": 0.03898896253414798
+      },
+      "center_only_q9": {
+        "strict_overlap": 0.003073670239643801,
+        "old_writer_overlap": 0.04861590545970326,
+        "largest_cell_share": 0.0936217511011607
+      },
+      "single_grid_best_under_old_cap": 0.005169404222597973
+    },
+    "finest": {
+      "q5": {
+        "strict_overlap": 0.00015039390847950015,
+        "old_writer_overlap": 0.038651505759865305,
+        "largest_cell_share": 0.021221814071329136
+      },
+      "q9": {
+        "strict_overlap": 0.00010608366785030015,
+        "old_writer_overlap": 0.039292521926161554,
+        "largest_cell_share": 0.021221814071329136
+      },
+      "center_only_q9": {
+        "strict_overlap": 0.0,
+        "old_writer_overlap": 0.0393495827405162,
+        "largest_cell_share": 0.06343031276419987
+      },
+      "single_grid_best_under_old_cap": 0.00012062915510771923
+    }
+  },
+  "min_four_estimates": 0.00010608366785030015,
+  "max_joint_overlap_ignoring_old_cap": 0.0004645125915472184,
+  "geometry_agreement_q9": 0.0034848839670001326,
+  "mesh_cell_overlap_ceilings": {
+    "refined-q5": {
+      "1": 0.16,
+      "4": 0.07,
+      "8": 0.035,
+      "16": 0.0175,
+      "32": 0.00875
+    },
+    "refined-q9": {
+      "1": 0.12345679012345678,
+      "4": 0.06172839506172839,
+      "8": 0.030864197530864196,
+      "16": 0.015432098765432098,
+      "32": 0.007716049382716049
+    },
+    "finest-q5": {
+      "1": 0.12,
+      "4": 0.05,
+      "8": 0.025,
+      "16": 0.0125,
+      "32": 0.00625
+    },
+    "finest-q9": {
+      "1": 0.1111111111111111,
+      "4": 0.05864197530864197,
+      "8": 0.029320987654320986,
+      "16": 0.014660493827160493,
+      "32": 0.0073302469135802465
+    }
+  },
+  "original_grids_at_winner": {
+    "base": {
+      "strict_overlap": 0.0237801417337923,
+      "old_writer_overlap": 0.10814323396392875,
+      "largest_cell_share": 0.1583268031410323
+    },
+    "fine": {
+      "strict_overlap": 0.014551826645390925,
+      "old_writer_overlap": 0.08921800304519455,
+      "largest_cell_share": 0.08470176694074001
+    }
+  },
+  "validation": {
+    "refined": {
+      "independent_discrete_energy": {
+        "strict_overlap": 0.0035909676348504327,
+        "old_writer_overlap": 0.048948938910658636,
+        "largest_cell_share": 0.03898896253414797
+      },
+      "monte_carlo_draws": 24000,
+      "monte_carlo_strict_count": 75,
+      "monte_carlo_old_count": 1117,
+      "monte_carlo_strict_overlap": 0.003125,
+      "monte_carlo_old_overlap": 0.04654166666666667,
+      "writer_seeds_in_receiver_before_after": [
+        0,
+        53
+      ],
+      "writer_seeds_traced": 225,
+      "q15_half_step": {
+        "strict_overlap": 0.002963731370403302,
+        "old_writer_overlap": 0.04884407469901949,
+        "largest_cell_share": 0.03898896253414798
+      },
+      "ceiling_q15": {
+        "1": 0.11555555555555555,
+        "4": 0.06,
+        "8": 0.03,
+        "16": 0.015,
+        "32": 0.0075
+      },
+      "strict_area_at_source_plane": 0.0002962962962962963,
+      "strict_area_range_across_source_layers": [
+        0.0,
+        0.002
+      ],
+      "source_plane_strict_area_in_mesh_cells": 0.035555555555555556,
+      "source_plane_strict_peak_cell_fraction": 0.02666666666666667
+    },
+    "finest": {
+      "independent_discrete_energy": {
+        "strict_overlap": 0.00010608366785030019,
+        "old_writer_overlap": 0.039292521926161575,
+        "largest_cell_share": 0.021221814071329153
+      },
+      "monte_carlo_draws": 24000,
+      "monte_carlo_strict_count": 3,
+      "monte_carlo_old_count": 945,
+      "monte_carlo_strict_overlap": 0.000125,
+      "monte_carlo_old_overlap": 0.039375,
+      "writer_seeds_in_receiver_before_after": [
+        0,
+        48
+      ],
+      "writer_seeds_traced": 225,
+      "q15_half_step": {
+        "strict_overlap": 0.0001101636756695352,
+        "old_writer_overlap": 0.03929136623508997,
+        "largest_cell_share": 0.021221814071329136
+      },
+      "ceiling_q15": {
+        "1": 0.12,
+        "4": 0.060000000000000005,
+        "8": 0.030555555555555555,
+        "16": 0.015277777777777777,
+        "32": 0.007638888888888889
+      },
+      "strict_area_at_source_plane": 0.0,
+      "strict_area_range_across_source_layers": [
+        0.0,
+        0.0012731481481481483
+      ],
+      "source_plane_strict_area_in_mesh_cells": 0.0,
+      "source_plane_strict_peak_cell_fraction": 0.0
+    }
+  },
+  "controls": {
+    "base": {
+      "writer_seeds": 225,
+      "in_C": {
+        "pre": 0,
+        "switch": 72,
+        "sham": 0,
+        "off_translated": 0,
+        "off_direct": 0
+      },
+      "max_B_abs_error_direct_vs_translated_off": 1.0282052986809731e-13
+    },
+    "fine": {
+      "writer_seeds": 225,
+      "in_C": {
+        "pre": 0,
+        "switch": 60,
+        "sham": 0,
+        "off_translated": 0,
+        "off_direct": 0
+      },
+      "max_B_abs_error_direct_vs_translated_off": 1.2049389264134902e-13
+    },
+    "refined": {
+      "writer_seeds": 225,
+      "in_C": {
+        "pre": 0,
+        "switch": 53,
+        "sham": 0,
+        "off_translated": 0
+      }
+    },
+    "finest": {
+      "writer_seeds": 225,
+      "in_C": {
+        "pre": 0,
+        "switch": 48,
+        "sham": 0,
+        "off_translated": 0
+      }
+    }
+  },
+  "writer_sampling": {
+    "base": {
+      "81": {
+        "seeds": 6561,
+        "in_C_after": 2256,
+        "also_in_C_before": 1753,
+        "originally_outside_writer_given_in_C_after": 753,
+        "strict": 389,
+        "strict_fraction_of_all_writer_seeds": 0.05928974241731443,
+        "largest_old_footpoint_distance_from_nearer_vortex_center_given_both_C": 0.7307114583686682,
+        "old_vortex_radius": 0.59
+      },
+      "161": {
+        "seeds": 25921,
+        "in_C_after": 8907,
+        "also_in_C_before": 6935,
+        "originally_outside_writer_given_in_C_after": 2961,
+        "strict": 1536,
+        "strict_fraction_of_all_writer_seeds": 0.0592569731106053,
+        "largest_old_footpoint_distance_from_nearer_vortex_center_given_both_C": 0.7388852028532628,
+        "old_vortex_radius": 0.59
+      }
+    },
+    "fine": {
+      "81": {
+        "seeds": 6561,
+        "in_C_after": 1900,
+        "also_in_C_before": 1401,
+        "originally_outside_writer_given_in_C_after": 659,
+        "strict": 276,
+        "strict_fraction_of_all_writer_seeds": 0.04206675811614083,
+        "largest_old_footpoint_distance_from_nearer_vortex_center_given_both_C": 0.7390528711740466,
+        "old_vortex_radius": 0.59
+      },
+      "161": {
+        "seeds": 25921,
+        "in_C_after": 7515,
+        "also_in_C_before": 5541,
+        "originally_outside_writer_given_in_C_after": 2610,
+        "strict": 1104,
+        "strict_fraction_of_all_writer_seeds": 0.04259094942324756,
+        "largest_old_footpoint_distance_from_nearer_vortex_center_given_both_C": 0.7439135444435235,
+        "old_vortex_radius": 0.59
+      }
+    },
+    "refined": {
+      "81": {
+        "seeds": 6561,
+        "in_C_after": 1670,
+        "also_in_C_before": 1389,
+        "originally_outside_writer_given_in_C_after": 144,
+        "strict": 34,
+        "strict_fraction_of_all_writer_seeds": 0.005182136869379668,
+        "largest_old_footpoint_distance_from_nearer_vortex_center_given_both_C": 0.62446465104829,
+        "old_vortex_radius": 0.59
+      },
+      "161": {
+        "seeds": 25921,
+        "in_C_after": 6599,
+        "also_in_C_before": 5492,
+        "originally_outside_writer_given_in_C_after": 532,
+        "strict": 113,
+        "strict_fraction_of_all_writer_seeds": 0.004359399714517187,
+        "largest_old_footpoint_distance_from_nearer_vortex_center_given_both_C": 0.6343470706671559,
+        "old_vortex_radius": 0.59
+      }
+    },
+    "finest": {
+      "81": {
+        "seeds": 6561,
+        "in_C_after": 1522,
+        "also_in_C_before": 1269,
+        "originally_outside_writer_given_in_C_after": 17,
+        "strict": 0,
+        "strict_fraction_of_all_writer_seeds": 0.0,
+        "largest_old_footpoint_distance_from_nearer_vortex_center_given_both_C": 0.5769269844059022,
+        "old_vortex_radius": 0.59
+      },
+      "161": {
+        "seeds": 25921,
+        "in_C_after": 6003,
+        "also_in_C_before": 5007,
+        "originally_outside_writer_given_in_C_after": 101,
+        "strict": 0,
+        "strict_fraction_of_all_writer_seeds": 0.0,
+        "largest_old_footpoint_distance_from_nearer_vortex_center_given_both_C": 0.5781336177088654,
+        "old_vortex_radius": 0.59
+      }
+    }
+  },
+  "continuous_boundary_search": {
+    "base": {
+      "best_seed": [
+        0.4285968526486612,
+        -0.14
+      ],
+      "max_found_clearance": 0.15382832322116857,
+      "min_receiver_boundary_clearance": -2.080868211074005e-08,
+      "starting_points": 16,
+      "feasible_returns": 12,
+      "successful_terminations": 11
+    },
+    "fine": {
+      "best_seed": [
+        0.4135038853853253,
+        -0.14
+      ],
+      "max_found_clearance": 0.15469652839446724,
+      "min_receiver_boundary_clearance": 0.11342927144964743,
+      "starting_points": 16,
+      "feasible_returns": 3,
+      "successful_terminations": 3
+    },
+    "refined": {
+      "best_seed": [
+        0.42189091745375024,
+        -0.14
+      ],
+      "max_found_clearance": 0.051457384465336875,
+      "min_receiver_boundary_clearance": -1.4137598869368162e-08,
+      "starting_points": 16,
+      "feasible_returns": 16,
+      "successful_terminations": 14
+    },
+    "finest": {
+      "best_seed": [
+        0.4204576301303045,
+        -0.14
+      ],
+      "max_found_clearance": -0.005059520070604839,
+      "min_receiver_boundary_clearance": -9.942935363937977e-12,
+      "starting_points": 16,
+      "feasible_returns": 16,
+      "successful_terminations": 16
+    }
+  },
+  "strict_area_and_overlap": {
+    "base": {
+      "shape": [
+        24,
+        36,
+        40
+      ],
+      "source_plane_area": 0.004320987654320987,
+      "layer_heights": [
+        3.975,
+        4.125,
+        4.275,
+        4.425
+      ],
+      "layer_areas": [
+        0.0024691358024691358,
+        0.004197530864197531,
+        0.006419753086419753,
+        0.009629629629629629
+      ],
+      "focused_packet": {
+        "strict_overlap": 0.022104633392795527,
+        "old_writer_overlap": 0.1078926910568579,
+        "largest_cell_share": 0.1583268031410323
+      }
+    },
+    "fine": {
+      "shape": [
+        32,
+        48,
+        56
+      ],
+      "source_plane_area": 0.0032638888888888887,
+      "layer_heights": [
+        3.9107142857142856,
+        4.017857142857143,
+        4.125,
+        4.232142857142857,
+        4.339285714285714
+      ],
+      "layer_areas": [
+        0.0014583333333333334,
+        0.0020833333333333333,
+        0.0031944444444444446,
+        0.0043055555555555555,
+        0.006111111111111111
+      ],
+      "focused_packet": {
+        "strict_overlap": 0.014167996068482167,
+        "old_writer_overlap": 0.08965095666659298,
+        "largest_cell_share": 0.08470176694074001
+      }
+    },
+    "refined": {
+      "shape": [
+        48,
+        60,
+        64
+      ],
+      "source_plane_area": 0.0002962962962962963,
+      "layer_heights": [
+        3.890625,
+        3.984375,
+        4.078125,
+        4.171875,
+        4.265625,
+        4.359375
+      ],
+      "layer_areas": [
+        0.0,
+        0.0,
+        0.00014814814814814815,
+        0.00048148148148148144,
+        0.0011851851851851852,
+        0.002
+      ],
+      "focused_packet": {
+        "strict_overlap": 0.002963731370403302,
+        "old_writer_overlap": 0.04884407469901949,
+        "largest_cell_share": 0.03898896253414798
+      }
+    },
+    "finest": {
+      "shape": [
+        64,
+        72,
+        80
+      ],
+      "source_plane_area": 0.0,
+      "layer_heights": [
+        3.8625,
+        3.9375,
+        4.0125,
+        4.0875,
+        4.1625,
+        4.2375,
+        4.3125,
+        4.3875
+      ],
+      "layer_areas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00013888888888888886,
+        0.0005324074074074074,
+        0.0012731481481481483
+      ],
+      "focused_packet": {
+        "strict_overlap": 0.0001101636756695352,
+        "old_writer_overlap": 0.03929136623508997,
+        "largest_cell_share": 0.021221814071329136
+      }
+    }
+  }
+}
