@@ -121,10 +121,12 @@ function animate(now){
 }
 $('play').onclick=()=>{if(playing)return stop();playing=true;clock=0;$('play').textContent='Ⅱ Pause trace';$('play').setAttribute('aria-pressed','true');frame=requestAnimationFrame(animate);};
 $('height').oninput=()=>{stop();markHeight();};$('how').onclick=()=>{const e=$('guide');e.hidden=!e.hidden;$('how').setAttribute('aria-expanded',String(!e.hidden));};
-function project(isPolar){polar=isPolar;$('dial').setAttribute('aria-pressed',String(polar));$('flat').setAttribute('aria-pressed',String(!polar));drawField();}
+function project(isPolar){polar=isPolar;$('dial').setAttribute('aria-pressed',String(polar));$('flat').setAttribute('aria-pressed',String(!polar));drawField();drawNumbers();}
 $('dial').onclick=()=>project(true);$('flat').onclick=()=>project(false);
 const percentage=v=>(v*100).toFixed(3)+'%';
+function signedPercent(v){return (v<0?'−':v>0?'+':'')+(Math.abs(v)*100).toFixed(3)+'%';}
 function drawNumbers(){
+  $('printkey').textContent='Round '+data.rounds.at(-1).id+' · '+data.tracks[selected].shape.join(' × ')+' mesh. '+(polar?'Angle gives height z and radius gives transverse y. The painted disk is an illustration.':'Horizontal position gives height z. Vertical position gives transverse y.')+'  github.com/H-H-E/ra';
   const g=data.calibration,s=$('coverage');s.replaceChildren();
   const xpos=n=>126+n*15.9;
   [0,5,10,15,20].forEach(n=>{let x=xpos(n);line(s,x,14,x,134,n===20?'#e8ac6e':'#433745',.9,{'stroke-dasharray':n===20?'4 3':'2 6'});txt(s,x,153,n+'%',10,n===20?amber:muted,'middle');});
@@ -151,7 +153,7 @@ function drawNumbers(){
   const ci=data.broad.ci,lo=sx(ci.low*100),hi=sx(ci.high*100),x=sx(ci.mean*100);
   line(t,lo,118,hi,118,amber,2);line(t,lo,114,lo,122,amber);line(t,hi,114,hi,122,amber);
   path(t,'M'+x+' 112l6 6-6 6-6-6z',amber,1,{fill:amber});txt(t,(lo+hi)/2,140,'95% interval',10,amber,'middle');
-  $('broadval').textContent=percentage(ci.mean).replace('-','−');$('shiftnote').textContent='Each violet point is one held-out geometry. The 95% interval runs from −0.186% to +0.128% of injected energy.';
+  $('broadval').textContent=percentage(ci.mean).replace('-','−');$('shiftnote').textContent='Each violet point is one held-out geometry. The 95% interval runs from '+signedPercent(ci.low)+' to '+signedPercent(ci.high)+' of injected energy.';
   $('table').replaceChildren();
   const tbl=document.createElement('table');let html='<thead><tr><th>Mesh</th><th>Reaches receiver</th><th>Focused energy on target</th></tr></thead><tbody>';
   grids.forEach(k=>{const d=data.tracks[k];html+='<tr><td>'+d.shape.join(' × ')+'</td><td>'+(d.receiver.split('1').length-1)+' / '+d.n+'</td><td>'+percentage(g[k].focused_packet.strict_overlap)+'</td></tr>';});tbl.innerHTML=html+'</tbody>';$('table').append(tbl);
@@ -191,8 +193,8 @@ $('save').onclick=()=>{
   const f=$('field').cloneNode(true);f.setAttribute('x','12');f.setAttribute('y','113');f.setAttribute('width','591');f.setAttribute('height','367');s.append(f);
   txt(s,635,160,'FOCUSED PULSE COVERAGE',13,amber);txt(s,635,186,'Same pulse across four meshes',13);
   const c=$('coverage').cloneNode(true);c.setAttribute('x','617');c.setAttribute('y','208');c.setAttribute('width','373');c.setAttribute('height','144');s.append(c);
-  txt(s,635,384,'TWIST-ORDER SHIFT',13,amber);txt(s,635,412,'Held-out mean  −0.029%',17,'#fff2df');
-  txt(s,635,438,'95% interval  −0.186% to +0.128%',12);
+  txt(s,635,384,'TWIST-ORDER SHIFT',13,amber);txt(s,635,412,'Held-out mean  '+signedPercent(data.broad.ci.mean),17,'#fff2df');
+  txt(s,635,438,'95% interval  '+signedPercent(data.broad.ci.low)+' to '+signedPercent(data.broad.ci.high),12);
   txt(s,38,500,data.tracks[selected].shape.join(' × ')+' mesh · Gold reaches the receiver. Violet misses it.',13,'#ecd9d4');
   txt(s,38,527,polar?'Angle = axial height. Radius = transverse y. Central disk is artwork.':'Horizontal = axial height. Vertical = transverse y. Each line comes from an MHD checkpoint.',12);
   txt(s,38,565,'H-H-E/ra  ·  Dimensionless MHD simulation  ·  Round '+data.rounds.at(-1).id,12,muted);
