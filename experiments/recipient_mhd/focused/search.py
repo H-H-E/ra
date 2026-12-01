@@ -74,17 +74,23 @@ def select(root):
     lower=np.minimum.reduce([v[:,0] for v in full.values()])
     if not eligible.any():
         raise ValueError("no contamination-eligible candidate in family")
-    winner=np.argmax(np.where(eligible,lower,-1))
+    # If an entire mesh has zero strict tag, many or all minimax scores tie.
+    # Break exact ties by mean coverage so the illustration is still informative.
+    mean=np.mean([v[:,0] for v in full.values()],axis=0)
+    def choose(mask):
+        indices=np.flatnonzero(mask)
+        return indices[np.lexsort((-indices,mean[indices],lower[indices]))[-1]]
+    winner=choose(eligible)
     convergence=np.ones(len(choices),dtype=bool)
     for grid in DECIDING:
         convergence&=(abs(full[grid,5][:,:2]-full[grid,9][:,:2]).max(axis=1)<=.02)
     agreement=abs(full["refined",9][:,0]-full["finest",9][:,0])<=.05
     passing=eligible & (lower>=.20) & convergence & agreement
     if passing.any():
-        winner=np.argmax(np.where(passing,lower,-1))
+        winner=choose(passing)
     result={"family_size":len(choices),"n_below_contamination_cap":int(eligible.sum()),
             "n_qualifying":int(passing.sum()),"configuration":describe(choices[winner]),
-            "winner_index":int(winner),"deciding_grids":{},
+            "winner_index":int(winner),"n_tied_at_worst_grid_maximum":int(np.sum(eligible & (lower==lower[winner]))),"deciding_grids":{},
             "min_four_estimates":float(lower[winner]),
             "max_joint_overlap_ignoring_old_cap":float(lower.max()),
             "geometry_agreement_q9":float(abs(full["refined",9][winner,0]-full["finest",9][winner,0])),
