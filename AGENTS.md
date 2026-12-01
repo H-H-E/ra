@@ -1,0 +1,3 @@
+# Ra research rounds
+
+For every completed research round, publish the result and update the root HTML field atlas in the same change. Add a round record with its ID, name, title, description, status and repository-relative source. Run `python atlas/build.py --round /path/to/round.json` to append it and rebuild `index.html`. Running the same record again is safe. Regenerate `atlas/traces.json` with `atlas/extract.py` when a published MHD field map changes. Check printed and interactive output when the visualization changes. Use measured data for chart marks and identify illustration in the figure key.

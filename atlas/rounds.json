@@ -21,6 +21,14 @@
     "status": "Complete",
     "title": "The clean target nearly disappears on refinement.",
     "description": "The best common resolved pulse put 0.296% and 0.011% of its energy on newly connected flux on the two deciding meshes. None of the 270,816 candidate placements and shapes reached 20% on both.",
-    "source": "experiments/recipient_mhd/focused/"
+    "source": "experiments/recipient_mhd/focused/findings.md"
+  },
+  {
+    "id": "04",
+    "name": "Independent ray check",
+    "status": "Complete",
+    "title": "The independent rays confirm the coverage loss.",
+    "description": "The focused pulse hit the strict target on 75 of 24,000 energy-weighted rays on the refined grid and 3 of 24,000 on the finest. Exactly 48 of 225 writer lines still reached the receiver on the finest mesh. The coverage gate failed, so the protocol stopped before any new twist-order runs.",
+    "source": "experiments/recipient_mhd/focused/findings.md"
   }
 ]

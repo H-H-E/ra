@@ -1,0 +1,7 @@
+# Solar Field Atlas
+
+Open the [live HTML](https://raw.githack.com/H-H-E/ra/main/index.html) or download `index.html`. The dial winds the horizontal axis of a conventional field-line chart through 270 degrees. Radius gives unwrapped transverse y. Color encodes membership in the independently defined far-wall receiver. Real field lines can be inspected in straight coordinates using **Unroll**. Each line is traced at 33 equally spaced heights, with y stored to 0.001 code units. The 225 fixed starting locations match the calibration control calculation. The two views contain the same data.
+
+The solar disk is an illustration rendered with [Poiesis Painter](https://github.com/H-H-E/PoiesisPainterPackage/tree/a83e92dbb3c3f599ec21dd2c7165b8603650d043). Load its browser bundle as `PoiesisPaint` and call `paintSolarDisk(canvas)` from `paint.js` to reconstruct the embedded JPEG. A pinned p5.js sketch draws the moving cross-section online. The SVG, interactive controls, font and artwork are embedded in the HTML and work offline. Instrument Serif is distributed under the included SIL Open Font License.
+
+Run `python atlas/build.py` at the repository root to rebuild. Include a new result with `python atlas/build.py --round round.json`. Use the format in `rounds.json`. The online view checks for newly published round records while open. **Print plate** produces an A4 landscape sheet. **Save plot** exports an independent SVG of the selected mesh and projection, including the coverage and broad-probe results.
